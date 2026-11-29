@@ -34,7 +34,7 @@ const ProfileBadgeDetail = ({ badge }: { badge: Badge }) => {
             fontWeight: "bold",
           }}
         >
-          {badge.acquired ? "획득 완료" : "미획득"}
+          {badge.acquired ? "획득 완료" : "도전 중"}
         </div>
       </div>
 
