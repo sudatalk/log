@@ -5,17 +5,11 @@ import ProfileArea from "./components/ProfileArea";
 import ProfileNav from "./components/ProfileNav";
 import ProfileBestReview from "./components/ProfileBestReview";
 import clsx from "clsx";
-import {
-  FLEX,
-  FLEX_COL,
-  GAP_5,
-  H_FULL,
-  P_3,
-  W_FULL,
-} from "@/constants/tailwind";
+import { FLEX, FLEX_COL, GAP_5, H_FULL, P_3, W_FULL } from "@/constants/tailwind";
 import ProfileInfo from "./components/ProfileInfo";
 import { Separator } from "@/components/ui/separator";
 import ProfileFooter from "./components/ProfileFooter";
+import ProfileBadge from "./components/ProfileBadge";
 
 const ProfilePage = () => {
   return (
@@ -26,6 +20,7 @@ const ProfilePage = () => {
         <ProfileArea />
         <ProfileInfo />
         <ProfileNav />
+        <ProfileBadge />
         <ProfileBestReview />
         <Separator />
         <ProfileFooter />
