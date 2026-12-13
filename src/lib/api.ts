@@ -32,8 +32,7 @@ import axios from "axios";
 import { SERVER_API_URL } from "@/constants/site";
 
 // 서버는 백엔드 직접 호출, 브라우저는 next.config.ts rewrites로 같은 origin 프록시.
-const API_BASE_URL =
-  typeof window === "undefined" ? SERVER_API_URL : "/api";
+const API_BASE_URL = typeof window === "undefined" ? SERVER_API_URL : "/api";
 
 export async function getSchedules(params: SchedulesRequest): Promise<SchedulesResponse> {
   const query = new URLSearchParams({
@@ -345,6 +344,12 @@ export async function reportReview(reviewId: number, data: ReportCreateRequest):
 
 export async function reportComment(commentId: number, data: ReportCreateRequest): Promise<ReportCreateResponse> {
   const res = await axios.post(`${API_BASE_URL}/reviews/comments/${commentId}/reports`, data);
+
+  return res.data;
+}
+
+export async function reportUser(userId: number, data: ReportCreateRequest): Promise<ReportCreateResponse> {
+  const res = await axios.post(`${API_BASE_URL}/users/${userId}/reports`, data);
 
   return res.data;
 }
