@@ -1,6 +1,7 @@
 import {
   BG_SURFACE,
   BORDER,
+  BORDER_ACCENT,
   BORDER_SOLID,
   BORDER_STRONG,
   FLEX,
@@ -12,9 +13,10 @@ import clsx from "clsx";
 
 type Props = {
   children: React.ReactNode;
+  isBest?: boolean;
 };
 
-const LogCardShell = ({ children }: Props) => {
+const LogCardShell = ({ children, isBest = false }: Props) => {
   return (
     <div
       className={clsx(
@@ -23,11 +25,9 @@ const LogCardShell = ({ children }: Props) => {
         W_FULL,
         BG_SURFACE,
         ROUNDED,
-        BORDER,
         BORDER_SOLID,
-        BORDER_STRONG,
-        "gap-2.5",
-        "p-2.5",
+        "box-border gap-2.5 p-2.5",
+        isBest ? clsx("border-2", BORDER_ACCENT) : clsx(BORDER, BORDER_STRONG),
       )}
     >
       {children}

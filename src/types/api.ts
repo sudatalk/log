@@ -97,11 +97,22 @@ export type ReviewListItem = {
   shortComment: string;
   rating: number;
   isLiked: boolean;
+  isBest?: boolean;
+  isMine?: boolean;
   likeCount: number;
   commentCount: number;
   quotes: ReviewQuoteItem[];
   questions: ReviewQuestionItem[];
   createdAt: string;
+};
+
+/** GET /contents/best-reviews/latest */
+export type LatestBestReviewResponse = {
+  contentId: number;
+  title: string;
+  author: string;
+  coverImageUrl: string;
+  reviews: ReviewListItem[];
 };
 
 export type ContentReviewsResponse = {

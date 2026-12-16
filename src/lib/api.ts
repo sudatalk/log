@@ -4,8 +4,10 @@ import type {
   ContentReviewsResponse,
   ContentStats,
   DraftReviewResponse,
+  LatestBestReviewResponse,
   LikeToggleResponse,
   MyReviewResponse,
+  ReviewListItem,
   ReviewComment,
   ReviewCommentCreateRequest,
   ReviewCommentsRequest,
@@ -87,6 +89,32 @@ export async function getContentDetail(contentId: number): Promise<ContentDetail
 
   if (!res.data) {
     throw new Error(`Failed to fetch /contents/${contentId}: ${res.status} ${res.statusText}`);
+  }
+
+  return res.data;
+}
+
+/** 최신 베스트 리뷰 공지. 없으면 null (204). */
+export async function getLatestBestReviews(): Promise<LatestBestReviewResponse | null> {
+  const res = await axios.get(`${API_BASE_URL}/contents/best-reviews/latest`, {
+    validateStatus: (status) => status === 200 || status === 204,
+  });
+
+  if (res.status === 204 || !res.data) {
+    return null;
+  }
+
+  return res.data;
+}
+
+/** 콘텐츠 베스트 리뷰. 선정 전이면 빈 배열. */
+export async function getBestReviews(contentId: number): Promise<ReviewListItem[]> {
+  const res = await axios.get(`${API_BASE_URL}/contents/${contentId}/reviews/best`);
+
+  if (!res.data) {
+    throw new Error(
+      `Failed to fetch /contents/${contentId}/reviews/best: ${res.status} ${res.statusText}`,
+    );
   }
 
   return res.data;
