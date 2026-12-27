@@ -2,16 +2,11 @@ import { queryKeys } from "@/constants/queryKeys";
 import { createReviewComment } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export function useCreateReviewComment(
-  reviewId: number,
-  userId: number,
-  contentId: number,
-) {
+export function useCreateReviewComment(reviewId: number, contentId: number) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (content: string) =>
-      createReviewComment(reviewId, userId, { content }),
+    mutationFn: (content: string) => createReviewComment(reviewId, { content }),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.reviews.comments(reviewId),

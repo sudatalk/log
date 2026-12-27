@@ -15,10 +15,8 @@ const Books = () => {
   const { userId, isLoading: isUserLoading } = useGetUserId();
   const isLogined = !!userId && !isUserLoading;
   const { schedules, fetchNextPage, hasNextPage, isFetchingNextPage, isPending, isError } = useSchedules();
-  const contentIds = useMemo(
-    () => schedules.map((schedule) => schedule.contentId),
-    [schedules],
-  );
+
+  const contentIds = useMemo(() => schedules.map((schedule) => schedule.contentId), [schedules]);
   const { data: likesMap } = useContentLikes(contentIds);
 
   const sentinelRef = useInfiniteScroll({
@@ -39,9 +37,7 @@ const Books = () => {
             key={schedule.scheduleId}
             book={{
               ...schedule,
-              liked: likesMap
-                ? (likesMap[String(schedule.contentId)] ?? false)
-                : false,
+              liked: likesMap ? (likesMap[String(schedule.contentId)] ?? false) : false,
             }}
             href={`/logs/${schedule.contentId}`}
             isLogined={isLogined}

@@ -112,9 +112,7 @@ export async function getBestReviews(contentId: number): Promise<ReviewListItem[
   const res = await axios.get(`${API_BASE_URL}/contents/${contentId}/reviews/best`);
 
   if (!res.data) {
-    throw new Error(
-      `Failed to fetch /contents/${contentId}/reviews/best: ${res.status} ${res.statusText}`,
-    );
+    throw new Error(`Failed to fetch /contents/${contentId}/reviews/best: ${res.status} ${res.statusText}`);
   }
 
   return res.data;
@@ -221,23 +219,17 @@ export async function getReviewComments(
   return res.json();
 }
 
-export async function createReviewComment(
-  reviewId: number,
-  userId: number,
-  data: ReviewCommentCreateRequest,
-): Promise<ReviewComment> {
-  const res = await fetch(`${API_BASE_URL}/reviews/${reviewId}/comments`, {
-    method: "POST",
+export async function createReviewComment(reviewId: number, data: ReviewCommentCreateRequest): Promise<ReviewComment> {
+  const res = await axios.post(`${API_BASE_URL}/reviews/${reviewId}/comments`, data, {
     headers: {
       "Content-Type": "application/json",
-      "X-User-Id": String(userId),
     },
-    body: JSON.stringify(data),
   });
-  if (!res.ok) {
+
+  if (!res.data) {
     throw new Error(`Failed to create /reviews/${reviewId}/comments: ${res.status} ${res.statusText}`);
   }
-  return res.json();
+  return res.data;
 }
 
 export async function postSignUpUser(data: UserSignUpRequest): Promise<UserSignUpResponse> {
