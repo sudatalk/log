@@ -1,7 +1,7 @@
 import { getUserMe } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 
-const userMeQueryKey = ["USER_ME"];
+export const userMeQueryKey = ["USER_ME"];
 
 const userMeQueryFn = () => {
   return getUserMe();
