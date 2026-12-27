@@ -12,13 +12,7 @@ import type { ReportReason, ReviewComment } from "@/types/api";
 import clsx from "clsx";
 import { ArrowUp } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  FormEvent,
-  KeyboardEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { FormEvent, KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 import { Sheet } from "react-modal-sheet";
 import ReportDialog from "./ReportDialog";
 
@@ -39,12 +33,7 @@ const CommentAvatar = ({ nickname, profileImageUrl }: CommentAvatarProps) => {
   const showImage = profileImageUrl && !hasError;
 
   return (
-    <div
-      className={clsx(
-        "size-6 shrink-0 overflow-hidden rounded-full bg-[#333333]",
-        CENTER,
-      )}
-    >
+    <div className={clsx("size-6 shrink-0 overflow-hidden rounded-full bg-[#333333]", CENTER)}>
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -54,9 +43,7 @@ const CommentAvatar = ({ nickname, profileImageUrl }: CommentAvatarProps) => {
           onError={() => setHasError(true)}
         />
       ) : (
-        <span className="text-[10px] font-semibold leading-3 text-[#FEFEFF]">
-          {getInitials(nickname)}
-        </span>
+        <span className="text-[10px] font-semibold leading-3 text-[#FEFEFF]">{getInitials(nickname)}</span>
       )}
     </div>
   );
@@ -91,8 +78,7 @@ const CommentContent = ({ content }: { content: string }) => {
         ref={textRef}
         className={clsx(
           "whitespace-pre-wrap text-[13px] font-normal leading-4 text-black",
-          !expanded &&
-            "overflow-hidden [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:5]",
+          !expanded && "overflow-hidden [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:5]",
         )}
       >
         {content}
@@ -110,30 +96,18 @@ const CommentContent = ({ content }: { content: string }) => {
   );
 };
 
-const CommentItem = ({
-  comment,
-  canDelete,
-  canReport,
-  isDeleting,
-  onDelete,
-  onReport,
-}: CommentItemProps) => {
+const CommentItem = ({ comment, canDelete, canReport, isDeleting, onDelete, onReport }: CommentItemProps) => {
   const date = formatReviewDate(comment.createdAt);
   const dateTime = comment.createdAt.slice(0, 10);
 
   return (
     <div className={clsx(FLEX, "w-full items-start gap-[5px]")}>
       <div className={clsx("flex w-[30px] shrink-0 justify-center")}>
-        <CommentAvatar
-          nickname={comment.nickname}
-          profileImageUrl={comment.profileImageUrl}
-        />
+        <CommentAvatar nickname={comment.nickname} profileImageUrl={comment.profileImageUrl} />
       </div>
       <div className={clsx(FLEX, FLEX_COL, "min-w-0 flex-1 gap-[5px]")}>
         <div className={clsx(FLEX, "h-[14px] items-center gap-[5px]")}>
-          <span className="text-xs font-normal leading-[14px] text-black">
-            {comment.nickname}
-          </span>
+          <span className="text-xs font-normal leading-[14px] text-black">{comment.nickname}</span>
           <time
             className="text-[8px] font-normal leading-[10px] tracking-[0.2px] text-[rgba(60,60,67,0.6)]"
             dateTime={dateTime}
@@ -169,18 +143,12 @@ const CommentItem = ({
 type Props = {
   reviewId: number;
   contentId: number;
-  userId: number;
+  userId?: number;
   isOpen: boolean;
   onClose: () => void;
 };
 
-const ReviewCommentSheet = ({
-  reviewId,
-  contentId,
-  userId,
-  isOpen,
-  onClose,
-}: Props) => {
+const ReviewCommentSheet = ({ reviewId, contentId, userId, isOpen, onClose }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
   const [inputValue, setInputValue] = useState("");
@@ -188,17 +156,10 @@ const ReviewCommentSheet = ({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const shouldScrollToTopRef = useRef(false);
-  const {
-    comments,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isPending,
-  } = useReviewComments(reviewId, isOpen);
-  const { mutate: createComment, isPending: isSubmitting } =
-    useCreateReviewComment(reviewId, userId, contentId);
-  const { mutate: deleteComment, isPending: isDeleting } =
-    useDeleteReviewComment(reviewId, contentId);
+
+  const { comments, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useReviewComments(reviewId, isOpen);
+  const { mutate: createComment, isPending: isSubmitting } = useCreateReviewComment(reviewId, contentId);
+  const { mutate: deleteComment, isPending: isDeleting } = useDeleteReviewComment(reviewId, contentId);
   const { mutate: reportComment, isPending: isReporting } = useReportComment();
 
   const sentinelRef = useInfiniteScroll({
@@ -228,6 +189,12 @@ const ReviewCommentSheet = ({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+
+    if (!userId || Number.isNaN(userId)) {
+      router.push(getRoute.login({ [REDIRECT_URL_KEY]: pathname }));
+      return;
+    }
+
     const trimmed = inputValue.trim();
     if (!trimmed || isSubmitting) return;
 
@@ -274,12 +241,7 @@ const ReviewCommentSheet = ({
 
   return (
     <>
-      <Sheet
-        isOpen={isOpen}
-        onClose={onClose}
-        detent="content"
-        avoidKeyboard={false}
-      >
+      <Sheet isOpen={isOpen} onClose={onClose} detent="content" avoidKeyboard={false}>
         <Sheet.Container
           unstyled
           className={clsx(
@@ -294,29 +256,17 @@ const ReviewCommentSheet = ({
             </div>
           </Sheet.Header>
 
-          <Sheet.Content
-            disableDrag
-            unstyled
-            className="min-h-0 flex-1 overflow-hidden"
-          >
+          <Sheet.Content disableDrag unstyled className="min-h-0 flex-1 overflow-hidden">
             <div className={clsx(FLEX, FLEX_COL, "h-full min-h-0 gap-4 px-2 pb-5")}>
               <div
                 ref={scrollContainerRef}
-                className={clsx(
-                  FLEX,
-                  FLEX_COL,
-                  "min-h-0 w-full flex-1 gap-5 overflow-y-auto px-2.5",
-                )}
+                className={clsx(FLEX, FLEX_COL, "min-h-0 w-full flex-1 gap-5 overflow-y-auto px-2.5")}
               >
                 {isPending && (
-                  <p className="text-center text-sm font-normal leading-[21px] text-[#737373]">
-                    댓글을 불러오는 중...
-                  </p>
+                  <p className="text-center text-sm font-normal leading-[21px] text-[#737373]">댓글을 불러오는 중...</p>
                 )}
                 {!isPending && comments.length === 0 && (
-                  <p className="text-center text-sm font-normal leading-[21px] text-[#737373]">
-                    아직 댓글이 없습니다.
-                  </p>
+                  <p className="text-center text-sm font-normal leading-[21px] text-[#737373]">아직 댓글이 없습니다.</p>
                 )}
                 {comments.map((comment) => {
                   const isMine = isLoggedIn && comment.userId === userId;
@@ -342,6 +292,7 @@ const ReviewCommentSheet = ({
                     FLEX,
                     "box-border min-h-9 w-full shrink-0 items-end gap-2 rounded-[18px] border border-[#D3D3D3] px-4 py-1.5",
                   )}
+                  style={{ alignItems: "center", justifyContent: "center" }}
                   onSubmit={handleSubmit}
                 >
                   <textarea
@@ -359,11 +310,7 @@ const ReviewCommentSheet = ({
                     disabled={!inputValue.trim() || isSubmitting}
                     aria-label="댓글 작성"
                   >
-                    <ArrowUp
-                      size={14}
-                      strokeWidth={2}
-                      className="text-[#414040]"
-                    />
+                    <ArrowUp size={14} strokeWidth={2} className="text-[#414040]" />
                   </button>
                 </form>
               </div>

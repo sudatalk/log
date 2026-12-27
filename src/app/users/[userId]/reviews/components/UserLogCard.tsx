@@ -21,7 +21,6 @@ type Props = {
 
 const UserLogCard = ({ review, isMine = false }: Props) => {
   const { userId } = useGetUserId();
-  const currentUserId = Number(userId);
   const { availableTypes, selectedType, badges, handleClickBadge } = useCardTypeSelection(review);
   const { mutate: toggleLike, isPending: isTogglingLike } = useToggleReviewLike(review.contentId);
   const [isCommentSheetOpen, setIsCommentSheetOpen] = useState(false);
@@ -41,11 +40,7 @@ const UserLogCard = ({ review, isMine = false }: Props) => {
   return (
     <>
       <LogCardShell>
-        <LogCardBookHeader
-          title={review.contentTitle}
-          author={review.contentAuthor}
-          rating={review.rating}
-        />
+        <LogCardBookHeader title={review.contentTitle} author={review.contentAuthor} rating={review.rating} />
 
         <LogBadgeRow badges={badges} onClickBadge={handleClickBadge} />
 
@@ -76,7 +71,7 @@ const UserLogCard = ({ review, isMine = false }: Props) => {
       <ReviewCommentSheet
         reviewId={review.reviewId}
         contentId={review.contentId}
-        userId={currentUserId}
+        userId={userId}
         isOpen={isCommentSheetOpen}
         onClose={() => setIsCommentSheetOpen(false)}
       />
